@@ -1,0 +1,33 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  vertical-align: middle;
+  color: inherit;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.headerMark { display: block; width: auto; height: 36px; flex-shrink: 0; object-fit: contain; }
+.name { display: inline-block; color: inherit; font: inherit; }
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  pointer-events: auto;
+  overflow: hidden;
+  animation: safe-exit 2s linear forwards;
+}
+.backdrop { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, #fff 0%, #faf8f7 45%, #ece8e9 100%); z-index: -1; animation: fallback-fade 1.95s ease-in-out forwards; }
+.heroMark { position: relative; width: clamp(138px, 23vw, 210px); aspect-ratio: 768 / 551; transform-origin: center; will-change: transform, opacity; animation: fallback-logo 1.95s ease-in-out forwards; }
+.splashImage { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(112deg, transparent 34%, rgba(255,255,255,.64) 49%, transparent 64%); background-size: 250% 100%; mask: url('/brand/motion-mark.png') center / contain no-repeat; animation: shine 750ms 170ms ease-out both; }
+.overlay[data-enhanced='true'] .backdrop, .overlay[data-enhanced='true'] .heroMark { animation: none; }
+@keyframes shine { from { background-position: 100% 0; opacity: 0; } 25% { opacity: .7; } to { background-position: 0 0; opacity: 0; } }
+@keyframes safe-exit { 0%, 99% { visibility: visible; } 100% { visibility: hidden; } }
+@keyframes fallback-fade { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fallback-logo { 0% { opacity: .2; transform: scale(.88); } 20%, 45% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.94); } }
+@media (max-width: 600px) { .headerMark { height: 28px; } .brand { gap: .35rem; } }
+@media (prefers-reduced-motion: reduce) { .overlay { display: none !important; } }

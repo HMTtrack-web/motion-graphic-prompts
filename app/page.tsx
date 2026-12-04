@@ -7,6 +7,7 @@ import { ProjectHistory } from '@/types'
 import { useProjectStore } from '@/store/useProjectStore'
 import HistoryCard from '@/components/HistoryCard'
 import LoadingSpinner from '@/components/LoadingSpinner'
+import { MotionBrand, MotionIntro } from '@/components/MotionBrand'
 
 export default function HomePage() {
   const router = useRouter()
@@ -130,6 +131,7 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-hidden select-none font-sans">
+      <MotionIntro />
       {/* Liquid cursor orb (follows mouse, see useEffect above) */}
       <div id="liquid-cursor" />
 
@@ -139,7 +141,7 @@ export default function HomePage() {
       <header className="fixed top-6 left-8 z-50 pointer-events-auto">
         <div className="flex items-center gap-2 group cursor-pointer" onClick={() => router.push('/')}>
           <span className="text-[21px] font-black tracking-tight text-[#8b0000] drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] transition-transform group-hover:scale-105">
-            MotionGraphicPrompts
+            <MotionBrand />
           </span>
         </div>
       </header>
@@ -172,6 +174,7 @@ export default function HomePage() {
       <main className="relative z-10 flex-1 flex flex-col justify-between pt-24 pb-12 px-6">
         {/* HERO SECTION */}
         <section
+          data-motion-reveal="panel"
           className="hero-glass max-sm:!px-4 max-sm:!py-10 max-w-[840px] mx-auto w-full text-center mt-6 mb-14 hero-enter transition-transform will-change-transform"
           style={{
             transform: `translate3d(${coords.x * 12}px, ${coords.y * 10}px, 0) rotateX(${coords.y * -1.8}deg) rotateY(${coords.x * 1.8}deg)`,
@@ -179,19 +182,25 @@ export default function HomePage() {
           }}
         >
           {/* Main Headline */}
-          <h1 className="text-[38px] md:text-[52px] font-extrabold text-[#111111] leading-[1.12] tracking-tight mb-4 drop-shadow-[0_2px_12px_rgba(255,255,255,0.6)]">
+          <h1
+            data-motion-reveal="headline"
+            className="text-[38px] md:text-[52px] font-extrabold text-[#111111] leading-[1.12] tracking-tight mb-4 drop-shadow-[0_2px_12px_rgba(255,255,255,0.6)]"
+          >
             Turn Ideas Into<br />
             <span className="text-[#111111]">Scroll-Stopping Motion</span>
           </h1>
 
           {/* Subtext */}
-          <p className="text-[15px] md:text-[17px] text-[#444444] font-medium mb-8 max-w-[500px] mx-auto leading-relaxed drop-shadow-[0_1px_4px_rgba(255,255,255,0.9)]">
+          <p
+            data-motion-reveal="description"
+            className="text-[15px] md:text-[17px] text-[#444444] font-medium mb-8 max-w-[500px] mx-auto leading-relaxed drop-shadow-[0_1px_4px_rgba(255,255,255,0.9)]"
+          >
             Transform any topic into compelling motion graphic prompts in seconds.
           </p>
 
 
           {/* 3D Liquid Jelly Pill Button */}
-          <div className="flex flex-col items-center justify-center">
+          <div data-motion-reveal="actions" className="flex flex-col items-center justify-center">
             <button
               onClick={handleStart}
               className="ruby-jelly-btn group px-8 py-3.5 rounded-full inline-flex items-center gap-2.5 text-white font-bold text-[15px] tracking-wide active:scale-95"
@@ -212,7 +221,7 @@ export default function HomePage() {
           {/* Option Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
             {/* Card 1: Topic to Motion (existing flow) */}
-            <div className="glass-card p-5 flex flex-col">
+            <div data-motion-reveal="card" className="glass-card p-5 flex flex-col">
               <span className="text-[26px] mb-2" aria-hidden="true">✨</span>
               <h3 className="text-[17px] font-bold text-[#111111] mb-1">Topic to Motion</h3>
               <p className="text-[13.5px] text-[#444444] leading-relaxed mb-5">
@@ -227,7 +236,7 @@ export default function HomePage() {
             </div>
 
             {/* Card 2: Script to Motion (new flow) */}
-            <div className="glass-card p-5 flex flex-col">
+            <div data-motion-reveal="card" className="glass-card p-5 flex flex-col">
               <span className="text-[26px] mb-2" aria-hidden="true">📝</span>
               <h3 className="text-[17px] font-bold text-[#111111] mb-1">Script to Motion</h3>
               <p className="text-[13.5px] text-[#444444] leading-relaxed mb-5">
@@ -349,7 +358,7 @@ export default function HomePage() {
       {/* ============================================================ */}
       {/* 6. FOOTER                                                    */}
       {/* ============================================================ */}
-      <footer className="relative z-10 pt-4 pb-16 sm:pb-6 text-center">
+      <footer data-motion-reveal="footer" className="relative z-10 pt-4 pb-16 sm:pb-6 text-center">
         <p className="text-[12px] font-medium text-[#444444] tracking-wide drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]">
           An initiative by HMT
         </p>

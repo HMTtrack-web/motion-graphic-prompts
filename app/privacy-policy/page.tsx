@@ -1,17 +1,18 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { MotionBrand } from '@/components/MotionBrand'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — MotionGraphicPrompts',
+  title: 'Privacy Policy — MotionGraphicsPrompts',
   description:
-    'Learn how MotionGraphicPrompts handles your prompt inputs, browser storage, and analytics.',
+    'Learn how MotionGraphicsPrompts (graphicmotion.me) handles your prompt inputs, browser storage, and analytics.',
 }
 
 const POLICY_SECTIONS = [
   {
     title: '1. Overview',
     body: [
-      'MotionGraphicPrompts ("we", "our", or "the website", an initiative by HMT) is a browser-based prompt generation tool for motion graphics creators. You can use the website freely without creating an account, signing in, or providing your name, email address, or payment details.',
+      'MotionGraphicsPrompts (graphicmotion.me, "we", "our", or "the website", an initiative by HMT) is a browser-based prompt generation tool for motion graphics creators. You can use the website freely without creating an account, signing in, or providing your name, email address, or payment details.',
     ],
   },
   {
@@ -39,13 +40,13 @@ const POLICY_SECTIONS = [
   {
     title: '5. Third-Party Services',
     body: [
-      'MotionGraphicPrompts relies on Google Gemini API (Google LLC) to process prompt generation requests and Vercel for application hosting and privacy-focused web analytics. Your use of the site is also subject to the applicable privacy practices of these infrastructure and AI service providers.',
+      'MotionGraphicsPrompts relies on Google Gemini API (Google LLC) to process prompt generation requests and Vercel for application hosting and privacy-focused web analytics. Your use of the site is also subject to the applicable privacy practices of these infrastructure and AI service providers.',
     ],
   },
   {
     title: '6. Children’s Privacy',
     body: [
-      'MotionGraphicPrompts is not directed to children under the age of 13, and we do not knowingly collect personal information from children.',
+      'MotionGraphicsPrompts is not directed to children under the age of 13, and we do not knowingly collect personal information from children.',
     ],
   },
   {
@@ -65,7 +66,7 @@ export default function PrivacyPolicyPage() {
           href="/"
           className="text-[20px] font-black tracking-tight text-[#8b0000] drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] hover:opacity-85 transition-opacity"
         >
-          MotionGraphicPrompts
+          <MotionBrand />
         </Link>
 
         <Link
@@ -132,7 +133,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="mt-8 pt-6 border-t border-black/10 flex flex-wrap items-center justify-between gap-4">
           <p className="text-[12.5px] text-[#555555] font-medium">
-            MotionGraphicPrompts — An initiative by HMT
+            MotionGraphicsPrompts — An initiative by HMT
           </p>
           <Link
             href="/"
