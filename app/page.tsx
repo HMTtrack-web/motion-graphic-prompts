@@ -349,7 +349,7 @@ export default function HomePage() {
       {/* ============================================================ */}
       {/* 6. FOOTER                                                    */}
       {/* ============================================================ */}
-      <footer className="relative z-10 py-4 text-center">
+      <footer className="relative z-10 pt-4 pb-16 sm:pb-6 text-center">
         <p className="text-[12px] font-medium text-[#444444] tracking-wide drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]">
           An initiative by HMT
         </p>
